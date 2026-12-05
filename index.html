@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1220">
+<title>Controle Físico | Gestão Industrial</title>
+<style>
+:root{--bg:#08111f;--panel:#101d2e;--panel2:#14243a;--line:#24364e;--text:#e8f0fb;--muted:#8fa3bd;--blue:#42a5ff;--green:#25c48a;--orange:#ff9f43;--red:#ff626e;--shadow:0 12px 30px #0003}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#122641 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{background:#091321;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#1479d2,#20c58c);display:grid;place-items:center;font-weight:900;color:white;font-size:19px}.brand strong{display:block;font-size:13px;letter-spacing:.08em}.brand{display:flex;align-items:center;gap:14px;}.brand strong{display:block;font-size:16px;letter-spacing:1px;line-height: 1.2;}.brand small{color:var(--muted);font-size:9px}
+
+.brand-icon {
+    width: 78px;
+    height: 78px;
+    min-width: 78px;
+    border-radius: 12px;
+    overflow: visible;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.brand-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    object-fit: contain;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    position: relative;
+    z-index: 11;
+}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#9eb0c7;text-align:left;padding:12px;border-radius:9px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#142a43;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.nav .ico{width:20px;text-align:center;color:var(--blue);font-size:16px}.side-foot{margin-top:auto;border:1px solid var(--line);background:#0e1b2b;border-radius:12px;padding:14px;color:var(--muted);font-size:11px}.side-foot strong{display:block;color:#dce8f6;margin-bottom:5px}.main{min-width:0;padding:28px clamp(16px,3vw,38px) 50px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--blue);font-weight:800}.topbar h1{font-size:clamp(22px,3vw,30px);margin:4px 0 0;letter-spacing:-.04em}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#14243a;color:#dce9f8;padding:9px 13px;border-radius:8px;font-weight:650;font-size:12px}.btn:hover{border-color:var(--blue);background:#193452}.btn.primary{background:#1679ca;border-color:#1679ca;color:white}.btn.danger{color:#ff929a}.project-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(110deg,#122943,#102033);border:1px solid #25415e;border-radius:13px;padding:16px 18px;margin-bottom:18px}.project-strip strong{font-size:14px}.project-strip span{color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #624b30;background:#392a1c;color:#ffbd72;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:750}.dot{width:7px;height:7px;background:var(--orange);border-radius:50%}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.metric,.panel{background:linear-gradient(160deg,#122137,#0e1a2a);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.metric{padding:16px}.metric-head{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.metric-icon{color:var(--blue);font-size:17px}.metric strong{display:block;font-size:27px;letter-spacing:-.04em;margin:10px 0 3px}.metric small{color:var(--muted);font-size:11px}.negative{color:var(--red)!important}.positive{color:var(--green)!important}.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:16px}.panel{padding:18px;min-width:0}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px}.panel-head h2{font-size:14px;margin:0}.panel-head p{color:var(--muted);font-size:11px;margin:4px 0 0}.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:10px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.blue{background:var(--blue)}.green{background:var(--green)}.orange{background:var(--orange)}.progress-big{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:4px 0 12px}.progress-big strong{font-size:34px;letter-spacing:-.05em}.progress-big span{font-size:11px;color:var(--muted)}.track{height:9px;background:#26384e;border-radius:20px;overflow:hidden}.track>span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#1689e5,#39b7ff)}.progress-pair{display:grid;gap:14px;margin-top:18px}.pair-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px}.pair-label span:last-child{font-weight:750}.pair-track{height:7px;background:#26384e;border-radius:20px;overflow:hidden}.pair-track span{display:block;height:100%;border-radius:20px}.pair-track .planned{background:var(--blue)}.pair-track .actual{background:var(--green)}.chart-wrap{height:210px;position:relative}.chart-wrap canvas{width:100%;height:100%}.chart-note{color:var(--muted);font-size:10px;margin-top:8px}.section{margin-top:18px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}.section-title h2{font-size:16px;margin:0}.section-title p{font-size:11px;color:var(--muted);margin:3px 0 0}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:850px}th,td{padding:11px 12px;border-bottom:1px solid #203149;text-align:left;font-size:11px;white-space:nowrap}th{color:#91a8c3;background:#132238;font-size:10px;text-transform:uppercase;letter-spacing:.07em}td{color:#d7e3f2}tbody tr:hover{background:#14243a}tbody tr:last-child td{border-bottom:0}.status{display:inline-block;padding:4px 7px;border-radius:20px;font-size:10px;font-weight:750}.status.done{background:#123b32;color:#55e0ac}.status.progress{background:#3d301e;color:#ffc16f}.status.pending{background:#263449;color:#9db2cc}.status.late{background:#48242b;color:#ff8d97}.num-input{width:62px;background:#0a1625;color:#fff;border:1px solid #30445e;border-radius:6px;padding:6px}.date-input{width:116px;background:#0a1625;color:#fff;border:1px solid #30445e;border-radius:6px;padding:6px}.gantt-panel{overflow:hidden}.gantt-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-bottom:13px}.gantt-legend span{display:flex;align-items:center;gap:5px}.swatch{width:14px;height:7px;border-radius:3px}.gantt-scroll{overflow-x:auto;padding-bottom:8px}.gantt{min-width:850px}.gantt-head,.gantt-row{display:grid;grid-template-columns:210px minmax(620px,1fr);align-items:center}.gantt-head{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:5px}.gantt-months{display:grid;grid-template-columns:repeat(46,minmax(0,1fr));color:#8da3bd;font-size:8px;text-align:center}.gantt-months span{grid-column:span 7}.gantt-row{min-height:43px;border-bottom:1px solid #1d2d43}.gantt-name{font-size:10px;color:#d7e4f3;padding-right:10px;overflow:hidden;text-overflow:ellipsis}.gantt-name small{display:block;color:#7289a5;font-size:9px}.gantt-lane{height:27px;position:relative;background:repeating-linear-gradient(to right,transparent 0,transparent calc(2.1739% - 1px),#26364a calc(2.1739% - 1px),#26364a 2.1739%);border-radius:4px}.bar{position:absolute;top:5px;height:17px;border-radius:4px;background:#1d77bd;min-width:5px;overflow:hidden}.bar.actual{top:10px;height:7px;background:var(--green);border-radius:5px}.bar.critical{background:var(--orange)}.today-line{position:absolute;top:0;bottom:0;width:2px;background:#ff6874;z-index:3}.today-label{position:absolute;top:-15px;transform:translateX(-50%);font-size:8px;color:#ff8a94;white-space:nowrap}.empty{padding:24px;text-align:center;color:var(--muted)}.footer{color:#657c98;text-align:center;font-size:10px;margin-top:25px}.modal-back{position:fixed;inset:0;background:#020711c9;display:none;place-items:center;padding:16px;z-index:20}.modal-back.open{display:grid}.modal{width:min(560px,100%);background:#112036;border:1px solid #2c4562;border-radius:14px;padding:20px;box-shadow:0 25px 80px #0009}.modal h3{margin:0 0 14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:var(--muted)}.field input,.field select{width:100%;background:#091625;color:#fff;border:1px solid #30445e;border-radius:7px;padding:9px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.notice{color:var(--muted);font-size:10px;margin-top:10px}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{padding:12px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:4px}.nav{display:flex;overflow:auto}.nav-label,.side-foot{display:none}.nav button{white-space:nowrap;padding:9px 11px;font-size:11px}.main{padding:20px 13px 35px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:23px}.project-strip{padding:13px}.panel{padding:14px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}@media(max-width:390px){.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+  <div class="brand-icon">
+            <img
+                src="insertec___ingenieria_y_servicios_tecnicos_s_a_logo.jpeg"
+                alt="Logo Insertec"
+                class="brand-logo"
+            >
+        </div>
+<div><strong>CONTROLE FÍSICO</strong><small>GESTÃO INDUSTRIAL</small></div></div>
+  <div><div class="nav-label">PAINEL DE CONTROLE</div><nav class="nav">
+    <button class="active" data-target="overview"><span class="ico">▦</span>Visão geral</button>
+    <button data-target="gantt-section"><span class="ico">▤</span>Cronograma Gantt</button>
+    <button data-target="activities"><span class="ico">☷</span>Atividades</button>
+    <button data-target="performance"><span class="ico">◒</span>Desempenho</button>
+  </nav></div>
+  <div class="side-foot"><strong>PROJETO DEMONSTRATIVO</strong>Dados de referência editáveis para acompanhamento de reforma industrial. Não representa apontamento operacional em tempo real.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">ENGENHARIA • PLANEJAMENTO • EXECUÇÃO</div><h1>Avanço físico da reforma</h1></div><div class="top-actions"><button class="btn" id="exportBtn">⇩ Exportar CSV</button><button class="btn primary" id="addBtn">＋ Nova atividade</button></div></header>
+<section id="overview">
+  <div class="project-strip"><div><strong>Reforma de forno industrial</strong><br><span>Marco zero: 16/11/2026 &nbsp;•&nbsp; Entrega prevista: 31/12/2026</span></div><div class="pill"><i class="dot"></i> Acompanhamento com desvio</div></div>
+  <div class="metrics">
+    <article class="metric"><div class="metric-head">AVANÇO REALIZADO <span class="metric-icon">◉</span></div><strong id="actualMetric">23,35%</strong><small>Posição de referência: 02/12/2026</small></article>
+    <article class="metric"><div class="metric-head">AVANÇO PLANEJADO <span class="metric-icon">▥</span></div><strong id="plannedMetric">37,00%</strong><small>Conforme linha de base demonstrativa</small></article>
+    <article class="metric"><div class="metric-head">DESVIO DO CRONOGRAMA <span class="metric-icon">↘</span></div><strong id="varianceMetric" class="negative">−13,65 p.p.</strong><small id="varianceNote">Abaixo do limite de alerta de −5 p.p.</small></article>
+    <article class="metric"><div class="metric-head">DIAS ATÉ A ENTREGA <span class="metric-icon">◷</span></div><strong id="daysMetric">29</strong><small>Até 31/12/2026, a partir da referência</small></article>
+  </div>
+  <div class="grid2">
+    <article class="panel"><div class="panel-head"><div><h2>Progresso geral do projeto</h2><p>Comparativo entre o planejado e o executado</p></div><span class="pill" id="healthPill">Atenção</span></div>
+      <div class="progress-big"><strong id="bigActual">23,35%</strong><span>Avanço físico acumulado</span></div><div class="track"><span id="actualTrack" style="width:23.35%"></span></div>
+      <div class="progress-pair"><div><div class="pair-label"><span>Planejado</span><span id="plannedLabel">37,00%</span></div><div class="pair-track"><span class="planned" id="plannedTrack" style="width:37%"></span></div></div><div><div class="pair-label"><span>Realizado</span><span id="actualLabel">23,35%</span></div><div class="pair-track"><span class="actual" id="actualTrack2" style="width:23.35%"></span></div></div></div>
+    </article>
+    <article class="panel" id="performance"><div class="panel-head"><div><h2>Curva de avanço</h2><p>Evolução acumulada • planejado x realizado</p></div></div><div class="chart-wrap"><canvas id="curveChart" aria-label="Gráfico de avanço planejado e realizado"></canvas></div><div class="legend"><span><i class="blue"></i>Planejado</span><span><i class="green"></i>Realizado</span></div><div class="chart-note">Curva ilustrativa calculada a partir dos marcos e percentuais das atividades.</div></article>
+  </div>
+</section>
+<section id="gantt-section" class="section">
+  <div class="section-title"><div><h2>Cronograma físico — Gantt</h2><p>Janela de execução: 16 de novembro a 31 de dezembro de 2026</p></div><span class="legend"><span><i class="blue"></i>Planejado</span><span><i class="green"></i>Executado</span><span><i class="orange"></i>Atividade crítica</span></span></div>
+  <article class="panel gantt-panel"><div class="gantt-scroll"><div class="gantt" id="gantt"></div></div></article>
+</section>
+<section id="activities" class="section">
+  <div class="section-title"><div><h2>Controle de atividades</h2><p>Edite datas, pesos e percentuais para atualizar os indicadores.</p></div><button class="btn" id="resetBtn">Restaurar exemplo</button></div>
+  <article class="panel"><div class="table-wrap"><table><thead><tr><th>Atividade</th><th>Início</th><th>Término</th><th>Peso</th><th>Realizado</th><th>Contribuição</th><th>Status</th><th>Ação</th></tr></thead><tbody id="activityBody"></tbody></table></div><div class="notice">Os dados são salvos automaticamente neste navegador (localStorage). Para compartilhar alterações entre dispositivos, exporte o CSV ou conecte um banco de dados.</div></article>
+</section>
+<div class="footer">CONTROLE FÍSICO • GESTÃO INDUSTRIAL — Modelo demonstrativo para portfólio</div>
+</main>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal"><h3 id="modalTitle">Nova atividade</h3><form id="activityForm"><div class="form-grid">
+<div class="field full"><label for="fName">Nome da atividade</label><input id="fName" required maxlength="90"></div>
+<div class="field"><label for="fStart">Início planejado</label><input id="fStart" type="date" required></div>
+<div class="field"><label for="fEnd">Término planejado</label><input id="fEnd" type="date" required></div>
+<div class="field"><label for="fWeight">Peso (%)</label><input id="fWeight" type="number" min="0" max="100" step=".01" required></div>
+<div class="field"><label for="fProgress">Avanço realizado (%)</label><input id="fProgress" type="number" min="0" max="100" step=".01" required></div>
+<div class="field full"><label><input id="fCritical" type="checkbox" style="width:auto"> Marcar como atividade crítica</label></div>
+</div><div class="modal-actions"><button type="button" class="btn" id="cancelModal">Cancelar</button><button class="btn primary" type="submit">Salvar atividade</button></div></form></div></div>
+<script>
+const START='2026-11-16', END='2026-12-31', REF='2026-12-02', STORAGE='controleFisicoForno_v1';
+const initial=[
+{id:1,name:'Desmontagem elétrica',start:'2026-11-16',end:'2026-11-18',weight:5,progress:100,critical:false},
+{id:2,name:'Desmontagem mecânica',start:'2026-11-18',end:'2026-11-20',weight:5,progress:100,critical:false},
+{id:3,name:'Demolição do revestimento',start:'2026-11-19',end:'2026-12-03',weight:15,progress:89,critical:true},
+{id:4,name:'Montagem do revestimento refratário',start:'2026-12-04',end:'2026-12-19',weight:45,progress:0,critical:true},
+{id:5,name:'Montagem mecânica',start:'2026-12-20',end:'2026-12-24',weight:10,progress:0,critical:false},
+{id:6,name:'Cura e sinterização',start:'2026-12-25',end:'2026-12-28',weight:10,progress:0,critical:true},
+{id:7,name:'Aquecimento e testes',start:'2026-12-29',end:'2026-12-30',weight:5,progress:0,critical:true},
+{id:8,name:'Inspeção e entrega',start:'2026-12-31',end:'2026-12-31',weight:5,progress:0,critical:false}
+];
+let tasks=load(), editId=null;
+function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE));return Array.isArray(x)?x:structuredClone(initial)}catch(e){return structuredClone(initial)}}
+function save(){localStorage.setItem(STORAGE,JSON.stringify(tasks))}
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dateObj=s=>new Date(s+'T12:00:00');
+const days=(a,b)=>Math.round((dateObj(b)-dateObj(a))/86400000);
+const clamp=n=>Math.max(0,Math.min(100,n));
+function totalWeight(){return tasks.reduce((s,t)=>s+Number(t.weight||0),0)}
+function actual(){const w=totalWeight()||1;return tasks.reduce((s,t)=>s+Number(t.weight)*clamp(Number(t.progress))/100,0)/w*100}
+function plannedAt(date){const total=days(START,END)+1;return clamp((days(START,date)+1)/total*100)}
+function status(t){if(Number(t.progress)>=100)return ['Concluída','done'];if(dateObj(REF)>dateObj(t.end)&&Number(t.progress)<100)return ['Atrasada','late'];if(Number(t.progress)>0)return ['Em andamento','progress'];return ['Pendente','pending']}
+function update(){
+ const a=actual(),p=plannedAt(REF),v=a-p,remaining=days(REF,END);
+ $('actualMetric').textContent=fmt(a)+'%';$('plannedMetric').textContent=fmt(p)+'%';
+ $('varianceMetric').textContent=(v<0?'−':'+')+fmt(Math.abs(v))+' p.p.';$('varianceMetric').className=v < -5?'negative':v>=0?'positive':'';
+ $('varianceNote').textContent=v < -5?'Abaixo do limite de alerta de −5 p.p.':'Dentro do limite de controle';
+ $('daysMetric').textContent=remaining;$('bigActual').textContent=fmt(a)+'%';
+ $('actualTrack').style.width=clamp(a)+'%';$('actualTrack2').style.width=clamp(a)+'%';$('plannedTrack').style.width=clamp(p)+'%';
+ $('plannedLabel').textContent=fmt(p)+'%';$('actualLabel').textContent=fmt(a)+'%';
+ $('healthPill').textContent=v < -5?'Atenção':v<0?'Monitorar':'No ritmo';$('healthPill').style.borderColor=v < -5?'#76502b':'#285c4d';$('healthPill').style.color=v < -5?'#ffbd72':'#5fe0ae';
+ renderTable();renderGantt();drawChart();
+}
+function renderTable(){
+ const body=$('activityBody');body.innerHTML='';
+ tasks.forEach(t=>{const [label,cls]=status(t),tr=document.createElement('tr');
+ tr.innerHTML=`<td>${esc(t.name)}</td><td><input class="date-input" type="date" value="${t.start}" data-id="${t.id}" data-key="start" aria-label="Início de ${esc(t.name)}"></td><td><input class="date-input" type="date" value="${t.end}" data-id="${t.id}" data-key="end" aria-label="Término de ${esc(t.name)}"></td><td><input class="num-input" type="number" min="0" max="100" step=".01" value="${t.weight}" data-id="${t.id}" data-key="weight" aria-label="Peso de ${esc(t.name)}">%</td><td><input class="num-input" type="number" min="0" max="100" step=".01" value="${t.progress}" data-id="${t.id}" data-key="progress" aria-label="Avanço de ${esc(t.name)}">%</td><td>${fmt(Number(t.weight)*Number(t.progress)/100)} p.p.</td><td><span class="status ${cls}">${label}</span></td><td><button class="btn danger" data-delete="${t.id}" title="Excluir atividade">Excluir</button></td>`;
+ body.appendChild(tr);
+ });
+ body.querySelectorAll('input').forEach(el=>el.addEventListener('change',e=>{const t=tasks.find(x=>x.id==e.target.dataset.id),k=e.target.dataset.key;if(!t)return;let val=e.target.type==='date'?e.target.value:Number(e.target.value);if(k==='weight'||k==='progress')val=clamp(val);t[k]=val;if(t.start>t.end){[t.start,t.end]=[t.end,t.start]}save();update()}));
+ body.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Excluir esta atividade do cronograma?')){tasks=tasks.filter(t=>t.id!=b.dataset.delete);save();update()}}));
+}
+function renderGantt(){
+ const root=$('gantt');root.innerHTML='';const head=document.createElement('div');head.className='gantt-head';
+ const label=document.createElement('div');label.className='gantt-name';label.textContent='ATIVIDADE';head.appendChild(label);
+ const months=document.createElement('div');months.className='gantt-months';months.innerHTML='<span style="grid-column:span 15">NOVEMBRO 2026</span><span style="grid-column:span 31">DEZEMBRO 2026</span>';head.appendChild(months);root.appendChild(head);
+ const range=days(START,END)+1,refPos=(days(START,REF)+.5)/range*100;
+ tasks.forEach(t=>{const row=document.createElement('div');row.className='gantt-row';const name=document.createElement('div');name.className='gantt-name';name.innerHTML=`${esc(t.name)}<small>${fmt(t.weight)}% do peso • ${t.progress}% executado</small>`;const lane=document.createElement('div');lane.className='gantt-lane';
+ const left=clamp(days(START,t.start)/range*100),width=Math.max(.8,(days(t.start,t.end)+1)/range*100);
+ const bar=document.createElement('div');bar.className='bar'+(t.critical?' critical':'');bar.style.left=left+'%';bar.style.width=width+'%';bar.title=`${t.name}: ${t.start} até ${t.end}`;lane.appendChild(bar);
+ if(Number(t.progress)>0){const done=document.createElement('div');done.className='bar actual';done.style.left=left+'%';done.style.width=(width*Number(t.progress)/100)+'%';done.title=`Executado: ${t.progress}%`;lane.appendChild(done)}
+ row.append(name,lane);root.appendChild(row);
+ });
+ const lanes=root.querySelectorAll('.gantt-lane');lanes.forEach((lane,i)=>{const line=document.createElement('div');line.className='today-line';line.style.left=refPos+'%';if(i===0){const tag=document.createElement('span');tag.className='today-label';tag.textContent='REFERÊNCIA 02/12';line.appendChild(tag)}lane.appendChild(line)});
+}
+function drawChart(){
+ const c=$('curveChart'),ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=rect.width*dpr;c.height=rect.height*dpr;ctx.scale(dpr,dpr);const w=rect.width,h=rect.height,pad={l:32,r:10,t:12,b:25},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
+ ctx.clearRect(0,0,w,h);ctx.font='9px system-ui';ctx.textAlign='right';ctx.textBaseline='middle';
+ [0,25,50,75,100].forEach(v=>{const y=pad.t+ch-(v/100)*ch;ctx.strokeStyle='#26384e';ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillStyle='#8298b2';ctx.fillText(v+'%',pad.l-7,y)});
+ const dates=['2026-11-16','2026-11-23','2026-11-30','2026-12-07','2026-12-14','2026-12-21','2026-12-28','2026-12-31'];
+ const x=i=>pad.l+(i/(dates.length-1))*cw,y=v=>pad.t+ch-(v/100)*ch;
+ dates.forEach((d,i)=>{ctx.fillStyle='#8298b2';ctx.textAlign=i===0?'left':i===dates.length-1?'right':'center';ctx.fillText(d.slice(8,10)+'/'+d.slice(5,7),x(i),h-10)});
+ function line(values,color){ctx.beginPath();values.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.stroke();values.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v),2.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()})}
+ const planned=dates.map(d=>plannedAt(d));const real=dates.map(d=>d<=REF?Math.min(actual(),plannedAt(d)):actual());
+ line(planned,'#42a5ff');line(real,'#25c48a');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(t=null){editId=t?.id??null;$('modalTitle').textContent=t?'Editar atividade':'Nova atividade';$('fName').value=t?.name??'';$('fStart').value=t?.start??'2026-12-01';$('fEnd').value=t?.end??'2026-12-02';$('fWeight').value=t?.weight??5;$('fProgress').value=t?.progress??0;$('fCritical').checked=t?.critical??false;$('modalBack').classList.add('open')}
+function closeModal(){$('modalBack').classList.remove('open')}
+$('addBtn').onclick=()=>openModal();$('cancelModal').onclick=closeModal;$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
+$('activityForm').onsubmit=e=>{e.preventDefault();const t={id:editId??Date.now(),name:$('fName').value.trim(),start:$('fStart').value,end:$('fEnd').value,weight:clamp(Number($('fWeight').value)),progress:clamp(Number($('fProgress').value)),critical:$('fCritical').checked};if(!t.name||!t.start||!t.end)return;if(t.start>t.end){alert('A data de início deve ser anterior ao término.');return}if(editId){tasks=tasks.map(x=>x.id===editId?t:x)}else tasks.push(t);save();closeModal();update()};
+$('resetBtn').onclick=()=>{if(confirm('Restaurar as atividades e os percentuais originais do exemplo?')){tasks=structuredClone(initial);save();update()}};
+$('exportBtn').onclick=()=>{const rows=[['Atividade','Inicio','Termino','Peso (%)','Realizado (%)','Contribuicao (p.p.)','Critica'],...tasks.map(t=>[t.name,t.start,t.end,t.weight,t.progress,Number(t.weight)*Number(t.progress)/100,t.critical?'Sim':'Não'])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.href=url;a.download='controle_avanco_fisico.csv';a.click();URL.revokeObjectURL(url)};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'})});
+window.addEventListener('resize',()=>drawChart());update();
+</script>
+</body>
+</html>
